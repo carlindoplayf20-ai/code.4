@@ -1,0 +1,1026 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+}
+
+body{
+
+    background:#87ceeb;
+
+    transition:
+    background 5s ease;
+
+}
+
+/* =====================================================
+   CÉU
+===================================================== */
+
+#ceu{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #6ec6ff,
+        #bdefff,
+        #f4fbff
+    );
+
+    transition:5s;
+
+}
+
+/* MODO NOTURNO */
+
+body.noite #ceu{
+
+    background:
+    linear-gradient(
+        to bottom,
+        #020111,
+        #081d45,
+        #112b63
+    );
+
+}
+
+/* =====================================================
+   SOL
+===================================================== */
+
+#sol{
+
+    position:absolute;
+
+    width:140px;
+    height:140px;
+
+    right:90px;
+    top:60px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #fff59e,
+        #ffd000
+    );
+
+    box-shadow:
+
+        0 0 40px #ffd000,
+
+        0 0 120px gold;
+
+    z-index:5;
+
+    transition:4s;
+
+}
+
+body.noite #sol{
+
+    opacity:0;
+
+}
+
+/* =====================================================
+   LUA
+===================================================== */
+
+#lua{
+
+    position:absolute;
+
+    width:110px;
+    height:110px;
+
+    left:90px;
+    top:70px;
+
+    border-radius:50%;
+
+    background:#eeeeee;
+
+    box-shadow:
+
+        0 0 25px white,
+
+        0 0 70px white;
+
+    opacity:0;
+
+    transition:4s;
+
+    z-index:5;
+
+}
+
+body.noite #lua{
+
+    opacity:1;
+
+}
+
+/* =====================================================
+   JARDIM
+===================================================== */
+
+#jardim{
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:28%;
+
+    z-index:6;
+
+}
+
+#grama{
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        #39a845,
+        #216d2a
+    );
+
+}
+
+/* =====================================================
+   GALERIA
+===================================================== */
+
+#galeria{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:20;
+
+}
+
+.moldura{
+
+    padding:12px;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:
+
+        0 15px 35px
+        rgba(0,0,0,.35);
+
+}
+
+#foto{
+
+    width:340px;
+
+    max-width:85vw;
+
+    border-radius:15px;
+
+    display:block;
+
+    transition:1s;
+
+}
+
+#frase{
+
+    margin-top:25px;
+
+    color:white;
+
+    font-size:30px;
+
+    text-align:center;
+
+    text-shadow:
+
+        0 0 10px black;
+
+    transition:.8s;
+
+}
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+#final{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:2s;
+
+    z-index:30;
+
+}
+
+#final.ativo{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+.mensagem{
+
+    padding:30px;
+
+}
+
+#mensagemFinal{
+
+    color:white;
+
+    font-size:50px;
+
+    text-align:center;
+
+    text-shadow:
+
+        0 0 25px crimson;
+
+}
+
+/* =====================================================
+   BOTÃO
+===================================================== */
+
+#btnMusica{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    box-shadow:
+
+        0 5px 15px
+        rgba(0,0,0,.25);
+
+    z-index:100;
+
+}
+
+#btnMusica:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* =====================================================
+   PARTE 2
+   ESTRELAS • NUVENS • FLORES • GRAMA
+===================================================== */
+
+/* ==========================
+   ESTRELAS
+========================== */
+
+#estrelas{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:2s;
+
+}
+
+body.noite #estrelas{
+
+    opacity:1;
+
+}
+
+.estrela{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+
+        0 0 6px white,
+
+        0 0 15px white;
+
+    animation:
+
+        piscar 2s infinite alternate;
+
+}
+
+.estrela.grande{
+
+    width:5px;
+
+    height:5px;
+
+}
+
+/* ==========================
+   ESTRELA CADENTE
+========================== */
+
+.estrelaCadente{
+
+    position:absolute;
+
+    width:160px;
+
+    height:2px;
+
+    background:
+
+        linear-gradient(
+            to right,
+            white,
+            transparent
+        );
+
+    transform:rotate(-35deg);
+
+    animation:
+
+        estrelaCadente 2s linear forwards;
+
+}
+
+/* ==========================
+   NUVENS
+========================== */
+
+#nuvens{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.nuvem{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:100px;
+
+    opacity:.85;
+
+    filter:blur(2px);
+
+    animation:
+
+        moverNuvem linear infinite;
+
+}
+
+.nuvem::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:60%;
+
+    height:120%;
+
+    top:-35%;
+
+    left:15%;
+
+    background:white;
+
+    border-radius:50%;
+
+}
+
+.nuvem::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:35%;
+
+    height:90%;
+
+    top:-20%;
+
+    right:10%;
+
+    background:white;
+
+    border-radius:50%;
+
+}
+
+/* ==========================
+   FLORES
+========================== */
+
+#flores{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+.flor{
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #ffd6ea,
+            hotpink
+        );
+
+    box-shadow:
+
+        0 0 8px hotpink;
+
+    transform-origin:bottom;
+
+    animation:
+
+        balancarFlor 3s ease-in-out infinite;
+
+}
+
+.flor::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:4px;
+
+    height:32px;
+
+    background:#2e8b57;
+
+    left:7px;
+
+    top:16px;
+
+}
+
+/* ==========================
+   GRAMA
+========================== */
+
+#grama{
+
+    animation:
+
+        ventoGrama 5s ease-in-out infinite;
+
+}
+
+/* ==========================
+   ANIMAÇÕES
+========================== */
+
+@keyframes piscar{
+
+    from{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+}
+
+@keyframes estrelaCadente{
+
+    from{
+
+        transform:
+
+            translate(0,0)
+
+            rotate(-35deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+            translate(-500px,500px)
+
+            rotate(-35deg);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes moverNuvem{
+
+    from{
+
+        transform:
+
+            translateX(-350px);
+
+    }
+
+    to{
+
+        transform:
+
+            translateX(calc(100vw + 400px));
+
+    }
+
+}
+
+@keyframes balancarFlor{
+
+    0%{
+
+        transform:rotate(-3deg);
+
+    }
+
+    50%{
+
+        transform:rotate(3deg);
+
+    }
+
+    100%{
+
+        transform:rotate(-3deg);
+
+    }
+
+}
+
+@keyframes ventoGrama{
+
+    0%{
+
+        transform:skewX(0deg);
+
+    }
+
+    25%{
+
+        transform:skewX(2deg);
+
+    }
+
+    50%{
+
+        transform:skewX(-2deg);
+
+    }
+
+    75%{
+
+        transform:skewX(2deg);
+
+    }
+
+    100%{
+
+        transform:skewX(0deg);
+
+    }
+
+}
+
+/* =====================================================
+   PARTE 3
+   BORBOLETAS • PIRILAMPOS • CORAÇÕES • RESPONSIVIDADE
+===================================================== */
+
+/* ==========================
+   BORBOLETAS
+========================== */
+
+#borboletas{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:8;
+
+}
+
+.borboleta{
+
+    position:absolute;
+
+    width:32px;
+    height:32px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle,#ff9ecf 0%,#ff5fa2 60%,#ff2f7d 100%);
+
+    box-shadow:
+        -12px 0 0 #ff9ecf,
+         12px 0 0 #ff9ecf;
+
+    animation:
+        voarBorboleta linear infinite,
+        asas .25s ease-in-out infinite alternate;
+
+}
+
+body.noite .borboleta{
+
+    opacity:0;
+
+    transition:2s;
+
+}
+
+/* ==========================
+   PIRILAMPOS
+========================== */
+
+#pirilampos{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:2s;
+
+    z-index:9;
+
+}
+
+body.noite #pirilampos{
+
+    opacity:1;
+
+}
+
+.pirilampo{
+
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#ffe85d;
+
+    box-shadow:
+        0 0 8px #ffe85d,
+        0 0 20px gold,
+        0 0 35px white;
+
+    animation:
+        brilho 2s infinite alternate,
+        moverPirilampo 8s ease-in-out infinite;
+
+}
+
+/* ==========================
+   CORAÇÕES
+========================== */
+
+#coracoes{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:40;
+
+}
+
+.coracao{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    animation:
+        subirCoracao linear forwards;
+
+}
+
+/* ==========================
+   ANIMAÇÕES
+========================== */
+
+@keyframes voarBorboleta{
+
+    from{
+
+        transform:
+            translateX(-120px);
+
+    }
+
+    to{
+
+        transform:
+            translateX(calc(100vw + 120px));
+
+    }
+
+}
+
+@keyframes asas{
+
+    from{
+
+        transform:scaleX(1);
+
+    }
+
+    to{
+
+        transform:scaleX(.8);
+
+    }
+
+}
+
+@keyframes brilho{
+
+    from{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+}
+
+@keyframes moverPirilampo{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    25%{
+
+        transform:translate(30px,-20px);
+
+    }
+
+    50%{
+
+        transform:translate(-20px,-45px);
+
+    }
+
+    75%{
+
+        transform:translate(20px,-15px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+@keyframes subirCoracao{
+
+    from{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   RESPONSIVIDADE
+========================== */
+
+@media (max-width:768px){
+
+    #sol{
+
+        width:90px;
+        height:90px;
+
+        top:25px;
+        right:20px;
+
+    }
+
+    #lua{
+
+        width:80px;
+        height:80px;
+
+        top:25px;
+        left:20px;
+
+    }
+
+    #foto{
+
+        width:90%;
+
+    }
+
+    #frase{
+
+        font-size:22px;
+
+        padding:0 15px;
+
+    }
+
+    #mensagemFinal{
+
+        font-size:30px;
+
+        padding:20px;
+
+    }
+
+    #btnMusica{
+
+        font-size:14px;
+
+        padding:10px 18px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    #foto{
+
+        width:95%;
+
+    }
+
+    #frase{
+
+        font-size:18px;
+
+    }
+
+    #mensagemFinal{
+
+        font-size:24px;
+
+    }
+
+}
